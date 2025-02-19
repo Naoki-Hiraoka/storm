@@ -2,6 +2,7 @@
 
 #include <cstdlib>
 #include <thread>
+#include <cmath>
 
 #include "storm/io/file.h"
 

@@ -70,7 +70,7 @@ ValueType VisitingTimesHelper<ValueType>::computeMecVisitsUpperBound(storm::stor
         storm::utility::Maximum<ValueType> q(storm::utility::zero<ValueType>());
         for (auto const& stateChoices : mec) {
             for (auto c : transitions.getRowGroupIndices(stateChoices.first)) {
-                if (stateChoices.second.contains(c)) {
+                if (stateChoices.second.find(c) != stateChoices.second.end()) {
                     continue;  // not an exit choice!
                 }
                 auto choiceValue = storm::utility::zero<ValueType>();
