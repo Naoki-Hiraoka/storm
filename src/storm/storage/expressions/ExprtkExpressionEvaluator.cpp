@@ -24,7 +24,9 @@ ExprtkExpressionEvaluatorBase<RationalType>::ExprtkExpressionEvaluatorBase(storm
     // Otherwise, we'll get
     //   ERR000 - Current stack depth X exceeds maximum allowed stack depth of Y
     // on some models.
-    parser->settings().set_max_stack_depth(10000);
+    parser->settings().set_max_stack_depth(100000);
+    //   ERR016 - Expression depth of X exceeds maximum allowed expression depth of Y
+    parser->settings().set_max_node_depth(100000);
     for (auto const& variableTypePair : manager) {
         if (variableTypePair.second.isBooleanType()) {
             symbolTable->add_variable("v" + std::to_string(variableTypePair.first.getIndex()), this->booleanValues[variableTypePair.first.getOffset()]);
